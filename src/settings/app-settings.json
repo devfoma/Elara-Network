@@ -1,0 +1,13 @@
+{
+  "name": "Elara Network",
+  "shortName": "Elara",
+  "subtitle": "Technical excellence meets art",
+  "description": "The curated developer atelier on Farcaster. Share and validate your GitHub contributions, discover high-art engineering projects, and build your technical reputation.",
+  "shortDescription": "The curated developer atelier on Farcaster",
+  "primaryCategory": "social",
+  "tags": ["developer", "contributions", "github", "reputation", "farcaster"],
+  "splashBackgroundColor": "#f0eef8",
+  "tagline": "Excellence meets curation",
+  "requiredChains": [],
+  "shareButtonTitle": "View My Contributions"
+}
