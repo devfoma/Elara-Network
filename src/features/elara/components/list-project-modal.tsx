@@ -2,22 +2,8 @@
 
 import { useState } from "react";
 
-function XIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-      <line x1="18" y1="6" x2="6" y2="18" />
-      <line x1="6" y1="6" x2="18" y2="18" />
-    </svg>
-  );
-}
-
-function SparkleIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
-    </svg>
-  );
-}
+const FONT = "Arial, sans-serif";
+const PINK = "#FF375F";
 
 type ListState = "idle" | "submitting" | "success";
 
@@ -41,27 +27,27 @@ export function ListProjectModal({ onClose }: ListProjectModalProps) {
   async function handleSubmit() {
     if (!isValid || listState === "submitting") return;
     setListState("submitting");
-    // Simulate submission — real impl would write to DB / send notification
     await new Promise((r) => setTimeout(r, 1500));
     setListState("success");
   }
 
   if (listState === "success") {
     return (
-      <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-end justify-center p-4">
-        <div className="bg-white rounded-3xl w-full max-w-md p-6 flex flex-col items-center text-center shadow-2xl">
-          <div className="w-16 h-16 rounded-full bg-[#ede8f8] flex items-center justify-center text-[#6b4fa0] mb-4">
-            <SparkleIcon />
+      <div className="fixed inset-0 z-50 bg-black/70 flex items-end justify-center p-4" style={{ fontFamily: FONT }}>
+        <div className="bg-white border-4 border-black w-full max-w-md p-6 flex flex-col items-center text-center"
+             style={{ boxShadow: `6px 6px 0 ${PINK}` }}>
+          <div className="w-16 h-16 border-4 border-black flex items-center justify-center text-3xl mb-4"
+               style={{ background: PINK, boxShadow: "4px 4px 0 black" }}>
+            ✓
           </div>
-          <h2 className="text-xl font-black text-[#1a1a2e] mb-2">Application Received</h2>
-          <p className="text-sm text-[#5a5a6e] mb-6 leading-relaxed">
-            Your project has been submitted for review. We will reach out via Farcaster if it gets accepted into the Elara Atelier.
+          <h2 className="text-xl font-black text-black uppercase mb-2">APPLICATION RECEIVED</h2>
+          <p className="text-sm font-bold text-black/60 mb-6 leading-relaxed">
+            Your project has been submitted for review. We will reach out via Farcaster if accepted into the Elara Atelier.
           </p>
-          <button
-            onClick={onClose}
-            className="w-full py-3.5 rounded-full bg-gradient-to-b from-[#7b5fb5] to-[#5a4080] text-white font-bold text-sm min-h-[44px]"
-          >
-            Done
+          <button onClick={onClose}
+                  className="w-full py-4 border-2 border-black font-black text-sm uppercase tracking-wider min-h-[44px] active:translate-y-0.5 transition-none"
+                  style={{ background: "black", color: "white", boxShadow: `4px 4px 0 ${PINK}`, fontFamily: FONT }}>
+            DONE
           </button>
         </div>
       </div>
@@ -69,118 +55,81 @@ export function ListProjectModal({ onClose }: ListProjectModalProps) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-end justify-center p-4">
-      <div className="bg-white rounded-3xl w-full max-w-md shadow-2xl max-h-[90dvh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-black/70 flex items-end justify-center p-4" style={{ fontFamily: FONT }}>
+      <div className="bg-white border-4 border-black w-full max-w-md max-h-[90dvh] overflow-y-auto"
+           style={{ boxShadow: `6px 6px 0 ${PINK}` }}>
         {/* Header */}
-        <div className="flex items-center justify-between px-5 pt-5 pb-4 border-b border-[#f0edf8]">
+        <div className="flex items-center justify-between px-4 pt-4 pb-3 border-b-4 border-black"
+             style={{ background: "black" }}>
           <div>
-            <p className="text-[10px] font-bold tracking-widest text-[#6b4fa0] uppercase mb-0.5">
-              Apply for Curation
+            <p className="text-[9px] font-black tracking-[0.2em] uppercase mb-0.5" style={{ color: PINK }}>
+              APPLY FOR CURATION
             </p>
-            <h2 className="text-lg font-black text-[#1a1a2e]">List My Project</h2>
+            <h2 className="text-lg font-black text-white uppercase">LIST MY PROJECT</h2>
           </div>
-          <button
-            onClick={onClose}
-            className="w-10 h-10 flex items-center justify-center rounded-full bg-[#f0edf8] text-[#8a8a9a] active:scale-95 transition-transform"
-          >
-            <XIcon />
+          <button onClick={onClose}
+                  className="w-10 h-10 border-2 flex items-center justify-center font-black text-xl active:translate-y-0.5 transition-none"
+                  style={{ borderColor: PINK, color: PINK }}>
+            ✕
           </button>
         </div>
 
-        <div className="px-5 py-4 space-y-4">
-          {/* Repo URL */}
+        <div className="px-4 py-4 space-y-3">
+          {[
+            { id: "repoUrl", label: "REPOSITORY URL *", placeholder: "https://github.com/you/your-project", value: repoUrl, onChange: setRepoUrl, type: "url" },
+            { id: "name",    label: "PROJECT NAME *",   placeholder: "My Awesome Project",                  value: projectName, onChange: setProjectName, type: "text" },
+            { id: "contact", label: "FARCASTER HANDLE (OPTIONAL)", placeholder: "@yourhandle", value: contact, onChange: setContact, type: "text" },
+          ].map((f) => (
+            <div key={f.id}>
+              <label className="text-[9px] font-black tracking-widest uppercase text-black/40 block mb-1.5">{f.label}</label>
+              <input type={f.type} placeholder={f.placeholder} value={f.value}
+                     onChange={(e) => f.onChange(e.target.value)}
+                     className="w-full border-2 border-black px-3 py-2.5 text-sm font-bold text-black bg-white focus:outline-none min-h-[44px]"
+                     style={{ fontFamily: FONT }} />
+            </div>
+          ))}
+
           <div>
-            <label className="text-[10px] font-bold tracking-widest text-[#8a8a9a] uppercase block mb-2">
-              Repository URL *
+            <label className="text-[9px] font-black tracking-widest uppercase text-black/40 block mb-1.5">
+              DESCRIPTION * <span className="font-normal normal-case">(min 20 chars)</span>
             </label>
-            <input
-              type="url"
-              placeholder="https://github.com/you/your-project"
-              value={repoUrl}
-              onChange={(e) => setRepoUrl(e.target.value)}
-              className="w-full bg-[#f8f6fc] border-0 rounded-xl px-4 py-3 text-sm text-[#2d2d3a] placeholder:text-[#c4b8d8] focus:outline-none focus:ring-2 focus:ring-[#6b4fa0]/30 min-h-[44px]"
-            />
+            <textarea placeholder="Tell contributors what your project does and why it matters..."
+                      value={description} onChange={(e) => setDescription(e.target.value)}
+                      maxLength={500} rows={3}
+                      className="w-full border-2 border-black px-3 py-2.5 text-sm font-bold text-black bg-white focus:outline-none resize-none"
+                      style={{ fontFamily: FONT }} />
           </div>
 
-          {/* Project name */}
-          <div>
-            <label className="text-[10px] font-bold tracking-widest text-[#8a8a9a] uppercase block mb-2">
-              Project Name *
-            </label>
-            <input
-              type="text"
-              placeholder="My Awesome Project"
-              value={projectName}
-              onChange={(e) => setProjectName(e.target.value)}
-              maxLength={60}
-              className="w-full bg-[#f8f6fc] border-0 rounded-xl px-4 py-3 text-sm text-[#2d2d3a] placeholder:text-[#c4b8d8] focus:outline-none focus:ring-2 focus:ring-[#6b4fa0]/30 min-h-[44px]"
-            />
+          {/* What happens */}
+          <div className="border-2 border-black p-3" style={{ background: "#fafafa" }}>
+            <p className="text-[9px] font-black tracking-widest uppercase mb-2" style={{ color: PINK }}>
+              WHAT HAPPENS NEXT?
+            </p>
+            {[
+              "Your project is reviewed by the Elara curation team",
+              "Accepted projects are listed with open issues for contributors",
+              "Contributors earn reputation by solving your issues",
+            ].map((item, i) => (
+              <p key={i} className="text-xs font-bold text-black/60 mb-1 flex items-start gap-1.5">
+                <span style={{ color: PINK }} className="shrink-0 mt-0.5">→</span> {item}
+              </p>
+            ))}
           </div>
 
-          {/* Description */}
-          <div>
-            <label className="text-[10px] font-bold tracking-widest text-[#8a8a9a] uppercase block mb-2">
-              Description * <span className="font-normal normal-case text-[#b0b0c0]">(min 20 chars)</span>
-            </label>
-            <textarea
-              placeholder="Tell contributors what your project does and why it matters..."
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              maxLength={500}
-              rows={3}
-              className="w-full bg-[#f8f6fc] border-0 rounded-xl px-4 py-3 text-sm text-[#2d2d3a] placeholder:text-[#c4b8d8] focus:outline-none focus:ring-2 focus:ring-[#6b4fa0]/30 resize-none"
-            />
-          </div>
-
-          {/* Farcaster contact */}
-          <div>
-            <label className="text-[10px] font-bold tracking-widest text-[#8a8a9a] uppercase block mb-2">
-              Farcaster Username (optional)
-            </label>
-            <input
-              type="text"
-              placeholder="@yourhandle"
-              value={contact}
-              onChange={(e) => setContact(e.target.value)}
-              className="w-full bg-[#f8f6fc] border-0 rounded-xl px-4 py-3 text-sm text-[#2d2d3a] placeholder:text-[#c4b8d8] focus:outline-none focus:ring-2 focus:ring-[#6b4fa0]/30 min-h-[44px]"
-            />
-          </div>
-
-          {/* What happens next */}
-          <div className="bg-[#f8f5ff] rounded-2xl p-4 border border-[#e8e0f4]">
-            <p className="text-xs font-bold text-[#6b4fa0] mb-2">What happens next?</p>
-            <ul className="space-y-1.5">
-              {[
-                "Your project is reviewed by the Elara curation team",
-                "Accepted projects are listed with open issues for contributors",
-                "Contributors earn reputation by solving your issues",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2 text-xs text-[#5a5a6e]">
-                  <span className="w-1 h-1 rounded-full bg-[#6b4fa0] mt-1.5 shrink-0" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Submit */}
-          <button
-            onClick={handleSubmit}
-            disabled={!isValid || listState === "submitting"}
-            className={`w-full py-4 rounded-full font-bold text-sm transition-all min-h-[52px] active:scale-[0.98] mb-2 ${
-              isValid
-                ? "bg-gradient-to-b from-[#7b5fb5] to-[#5a4080] text-white shadow-[0_4px_16px_rgba(107,79,160,0.3)]"
-                : "bg-[#e8e4f0] text-[#b0b0c0] cursor-not-allowed"
-            }`}
-          >
+          <button onClick={handleSubmit} disabled={!isValid || listState === "submitting"}
+                  className="w-full py-4 border-2 border-black font-black text-sm uppercase tracking-wider min-h-[52px] mb-2 active:translate-y-0.5 transition-none disabled:opacity-50"
+                  style={{
+                    background: isValid ? "black" : "#ccc",
+                    color: "white",
+                    boxShadow: isValid ? `4px 4px 0 ${PINK}` : "none",
+                    fontFamily: FONT,
+                  }}>
             {listState === "submitting" ? (
               <span className="flex items-center justify-center gap-2">
-                <span className="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
-                Submitting...
+                <span className="w-4 h-4 border-2 border-white border-t-transparent animate-spin rounded-full" />
+                SUBMITTING...
               </span>
-            ) : (
-              "Apply for Curation"
-            )}
+            ) : "APPLY FOR CURATION →"}
           </button>
         </div>
       </div>

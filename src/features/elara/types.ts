@@ -63,4 +63,4 @@ export interface Project {
   issues: ProjectIssue[];
 }
 
-export type ActiveTab = "feed" | "validate" | "leaderboard" | "profile" | "submit";
+export type ActiveTab = "feed" | "validate" | "leaderboard" | "profile" | "submit" | "agent";

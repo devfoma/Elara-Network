@@ -27,6 +27,7 @@
     "validate:fix": "pnpm run type-check && pnpm run lint:fix && pnpm run format"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.90.0",
     "@coingecko/coingecko-typescript": "1.11.3",
     "@farcaster/miniapp-sdk": "0.2.3",
     "@farcaster/miniapp-wagmi-connector": "1.1.1",
@@ -49,7 +50,6 @@
     "zod": "4.1.12"
   },
   "devDependencies": {
-    "abitype": "^1.1.1",
     "@eslint/eslintrc": "3.3.3",
     "@next/eslint-plugin-next": "16.2.1",
     "@neynar/eslint-plugin": "0.0.3",
@@ -59,6 +59,7 @@
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
     "@vercel/sdk": "^1.9.0",
+    "abitype": "^1.1.1",
     "babel-plugin-react-compiler": "1.0.0",
     "crypto": "^1.0.1",
     "drizzle-kit": "^0.31.5",

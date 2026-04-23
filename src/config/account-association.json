@@ -1,5 +1,5 @@
 {
-  "header": "",
-  "payload": "",
-  "signature": ""
+  "header": "eyJmaWQiOjExMTUxNTQsInR5cGUiOiJhdXRoIiwia2V5IjoiMHhhNzU4ODQ5ZDM4REM0NmEwNDM3NjNGNzVBNkI2NzM1NzJjMjVlQzI1In0",
+  "payload": "eyJkb21haW4iOiJtaW5pYXBwLWdlbmVyYXRvci1maWQtMTExNTE1NC0yNjA0MTgwNzU5NTkyMDMubmV5bmFyLmFwcCJ9",
+  "signature": "CVC5xZBRLwGPmT89u82/FSb/jgzpbc488j9H37lIJgEP+sdyBa/7c/gIXHn8uGkFPOoHQp0MoYiTrK1SnjmhCBs="
 }

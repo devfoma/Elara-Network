@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  transpilePackages: ["jotai", "jotai-effect"],
   // Expose VERCEL_PROJECT_PRODUCTION_URL to client-side code
   env: {
     NEXT_PUBLIC_VERCEL_PRODUCTION_URL:

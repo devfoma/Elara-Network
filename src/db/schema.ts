@@ -72,24 +72,6 @@ export const validations = pgTable("validations", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-// --- GitHub Connections ---
-
-export const githubConnections = pgTable("github_connections", {
-  fid: integer("fid").primaryKey(),
-  githubUsername: text("github_username").notNull(),
-  githubId: integer("github_id").notNull(),
-  avatarUrl: text("avatar_url").notNull(),
-  publicRepos: integer("public_repos").notNull().default(0),
-  followers: integer("followers").notNull().default(0),
-  totalCommits: integer("total_commits").notNull().default(0),
-  totalPrs: integer("total_prs").notNull().default(0),
-  totalIssues: integer("total_issues").notNull().default(0),
-  topLanguages: text("top_languages").notNull().default("[]"), // JSON
-  pinnedRepos: text("pinned_repos").notNull().default("[]"),   // JSON
-  connectedAt: timestamp("connected_at").defaultNow().notNull(),
-  lastSyncedAt: timestamp("last_synced_at").defaultNow().notNull(),
-});
-
 // --- Reputation ---
 
 export const reputation = pgTable("reputation", {
